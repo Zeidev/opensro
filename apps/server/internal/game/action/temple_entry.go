@@ -7,9 +7,11 @@ Port-only, not native to v1.150: the Pharaoh Temple rides
 SRO_PHARAOH_TEMPLE. The native Temple world group carries the
 TEMPLE_ASSOCIATION entry-limit condition, checked when a gate lands in
 the Temple region (pharaohtemple/entry.go has the rate rule). Its counts
-are the job-mode occupants of the seven temple regions, the groups whose
-USER_COUNTING_ON_TEMPLE_ASSOCIATION is on: the Temple itself and its six
-sanctums.
+are the characters with a registered job in the seven temple regions, the
+groups whose USER_COUNTING_ON_TEMPLE_ASSOCIATION is on: the Temple itself
+and its six sanctums. The native job byte is the character's registered
+job type, not its worn suit; only the traveller's suit chooses which rate
+applies.
 
 The port keeps those counts from the live region bindings of the
 division's admitted characters, so a character counts from the moment its
@@ -34,10 +36,10 @@ const errCodeTempleAssociation byte = 0x15
 ================
 templeAssociationCounts
 
-The live job-mode occupants of the seven temple regions in one division:
-Trader/Hunter (jobs 1 and 3) and Thief (job 2). Jobless characters are not
-counted, as the native counting sets ignore them. The caller holds the
-division lock.
+The live registered-job occupants of the seven temple regions in one
+division: Trader/Hunter (jobs 1 and 3) and Thief (job 2). Characters with
+no registered job are not counted, as the native counting sets ignore
+them. The caller holds the division lock.
 ================
 */
 func (rt *Runtime) templeAssociationCounts(division string) (traderHunter, thief int) {

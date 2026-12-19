@@ -117,11 +117,12 @@ shows the first stamp as the next entering time and the second ~ first as the AP
 - the gate periods on the sanctum schedule (action/temple_sanctum.go): the Anubis & Isis window start resets
 Anubis, the Haroeris & Seth window start resets Haroeris, once per window;
 - the temple-association entry limit on the desert gates (pharaohtemple/entry.go, action/temple_entry.go): when
-a gate lands in the Temple region (0x8010), the job-mode occupants of all seven temple regions (the Temple and
-its six sanctums, the `USER_COUNTING_ON_TEMPLE_ASSOCIATION` groups) are counted as trader/hunter (jobs 1 and 3)
-and thief (job 2), and a trader/hunter suit is refused with 0x15 while its union holds at least 70% of at least
-30 counted characters, or a thief suit while the thief union holds at least 70%; jobless occupants are not
-counted and a jobless traveller is admitted;
+a gate lands in the Temple region (0x8010), the characters with a registered job in all seven temple regions
+(the Temple and its six sanctums, the `USER_COUNTING_ON_TEMPLE_ASSOCIATION` groups) are counted as
+trader/hunter (jobs 1 and 3) and thief (job 2) from their registered job type, not from a worn suit, and a
+trader/hunter suit is refused with 0x15 while its union holds at least 70% of at least 30 counted characters, or
+a thief suit while the thief union holds at least 70%; characters with no registered job are not counted and a
+jobless traveller is admitted;
 - the quest reward row's AP/APType fields (`QuestSpec.RewardAP` / `RewardAPType`, projected from
 `_RefQuestReward.AP` / `APType` by the compiled-quest generator): a completion pays the points through
 `quest.Runtime.AwardTempleAP` and `action.AwardTempleReputationForJob` with the dressed job byte (job 1/3
